@@ -6,7 +6,7 @@
 ![Supabase](https://img.shields.io/badge/Supabase-Free%20Tier-3FCF8E?logo=supabase&logoColor=black)
 ![Hosting](https://img.shields.io/badge/hosted%20on-GitHub%20Pages-222222?logo=github&logoColor=white)
 
-> Etalase resmi **Layanan Radio dan Siniar Widya Bahana Swara (WBS)** Perpustakaan Nasional RI, di bawah naungan **Pusat Jasa Informasi Perpustakaan dan Pengelolaan Naskah Nusantara (PUJASINTARA)**.
+> **Prototipe, bukan situs resmi.** Usulan etalase untuk **Layanan Radio dan Siniar Widya Bahana Swara (WBS)** Perpustakaan Nasional RI, yang berada di bawah **Pusat Jasa Informasi Perpustakaan dan Pengelolaan Naskah Nusantara (PUJASINTARA)**. Dibuat atas inisiatif mahasiswa magang dan belum disahkan.
 
 **Demo langsung:** https://radio-perpusnas.github.io/
 

@@ -61,6 +61,11 @@ function KontenAplikasi() {
         Lewati ke konten utama
       </a>
       <div className="flex min-h-screen flex-col">
+        {!diAdmin && (
+          <p className="bg-perpusnas-gold px-4 py-2 text-center text-xs font-semibold text-perpusnas-blue-dark">
+            Prototipe. Bukan situs resmi Perpustakaan Nasional RI.
+          </p>
+        )}
         {!diAdmin && <Header />}
         <main id="konten-utama" className="flex-1">
           <Suspense
