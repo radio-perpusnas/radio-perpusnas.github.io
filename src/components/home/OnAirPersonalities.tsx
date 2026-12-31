@@ -140,7 +140,7 @@ export default function OnAirPersonalities({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex w-full flex-wrap items-center gap-2.5 sm:w-auto">
           {tersaring.length > 0 && !memuat && (
             <div className="hidden items-center gap-1.5 sm:flex">
               <button
@@ -175,7 +175,7 @@ export default function OnAirPersonalities({
           <div
             role="tablist"
             aria-label="Filter peran penyiar"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-100/90 p-1.5 dark:border-slate-700/80 dark:bg-slate-800/80"
+            className="grid w-full grid-cols-2 items-center gap-1 rounded-xl border border-slate-300 bg-slate-100/90 p-1 dark:border-slate-700/80 dark:bg-slate-800/80 sm:inline-flex sm:w-auto sm:gap-1.5 sm:p-1.5"
           >
             {daftarTab.map((tab) => {
               const Ikon = tab.ikon
@@ -188,14 +188,18 @@ export default function OnAirPersonalities({
                   type="button"
                   aria-selected={aktif}
                   onClick={() => setFilter(tab.id)}
-                  className={`inline-flex shrink-0 items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition-all sm:text-sm ${
+                  className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-[11px] font-bold transition-all sm:shrink-0 sm:gap-2 sm:px-4 sm:text-sm ${
                     aktif
                       ? activeTabClass
                       : 'text-slate-600 hover:bg-white hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-700/70 dark:hover:text-[#F5B700]'
                   }`}
                 >
-                  <Ikon size={15} aria-hidden="true" />
-                  {tab.label}
+                  <Ikon
+                    size={14}
+                    className="shrink-0 sm:h-[15px] sm:w-[15px]"
+                    aria-hidden="true"
+                  />
+                  <span className="truncate">{tab.label}</span>
                 </button>
               )
             })}
