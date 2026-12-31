@@ -63,7 +63,10 @@ export default function SeriesDetailPage() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: 'Program', ke: '/program' }, { label: 'Seri tidak ditemukan' }]} />
         <Kosong judul="Seri tidak ditemukan" pesan="Kembali ke halaman Jelajah Program untuk melihat katalog yang tersedia." />
-        <Link to="/program" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-perpusnas-blue hover:underline">
+        <Link
+          to="/program"
+          className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-perpusnas-blue hover:underline dark:text-[#F5B700]"
+        >
           <ArrowLeft size={15} aria-hidden="true" />
           Kembali ke program
         </Link>
@@ -79,7 +82,7 @@ export default function SeriesDetailPage() {
       <Breadcrumbs items={[{ label: 'Program', ke: '/program' }, { label: seri.nama }]} />
 
       <div className="grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-center">
-        <div className="aspect-video overflow-hidden rounded-xl bg-perpusnas-blue-light shadow-sm">
+        <div className="aspect-video overflow-hidden rounded-xl bg-perpusnas-blue-light shadow-sm dark:border dark:border-slate-800 dark:bg-slate-900">
           {sampul && !coverGagal ? (
             <img
               src={sampul}
@@ -92,7 +95,7 @@ export default function SeriesDetailPage() {
               className="h-full w-full object-contain"
             />
           ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-perpusnas-gray-600">
+            <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-perpusnas-gray-600 dark:text-slate-400">
               <ImageOff size={30} aria-hidden="true" />
               <span className="text-xs">Sampul belum tersedia</span>
             </div>
@@ -100,21 +103,34 @@ export default function SeriesDetailPage() {
         </div>
 
         <div>
-          <span className="inline-flex rounded-full bg-perpusnas-blue-light px-3 py-1 text-xs font-semibold text-perpusnas-blue">
+          <span className="inline-flex rounded-full bg-perpusnas-blue-light px-3 py-1 text-xs font-semibold text-perpusnas-blue dark:bg-[#F5B700]/15 dark:text-[#F5B700]">
             {labelKategori(seri.kategori)}
           </span>
-          <h1 className="mt-4 text-3xl font-bold text-perpusnas-blue">{seri.nama}</h1>
-          <p className="mt-4 text-base leading-relaxed text-perpusnas-gray-600">{seri.deskripsi}</p>
-          <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-perpusnas-gray-900">
-            <PlayCircle size={17} aria-hidden="true" className="text-perpusnas-blue" />
+          <h1
+            style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}
+            className="mt-4 text-3xl font-bold text-perpusnas-blue dark:text-slate-100"
+          >
+            {seri.nama}
+          </h1>
+          <p className="mt-4 text-base leading-relaxed text-perpusnas-gray-600 dark:text-slate-300">
+            {seri.deskripsi}
+          </p>
+          <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-perpusnas-gray-900 dark:text-slate-200">
+            <PlayCircle size={17} aria-hidden="true" className="text-perpusnas-blue dark:text-[#F5B700]" />
             {seri.jenis === 'keranjang' ? 'Rekaman lepasan' : `${episode.length} episode tersedia`}
           </p>
         </div>
       </div>
 
       <section className="mt-12" aria-labelledby="judul-daftar-episode">
-        <h2 id="judul-daftar-episode" className="text-xl font-bold text-perpusnas-blue sm:text-2xl">Daftar Episode</h2>
-        <p className="mt-1 text-sm text-perpusnas-gray-600">
+        <h2
+          id="judul-daftar-episode"
+          style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}
+          className="text-xl font-bold text-perpusnas-blue dark:text-slate-100 sm:text-2xl"
+        >
+          Daftar Episode
+        </h2>
+        <p className="mt-1 text-sm text-perpusnas-gray-600 dark:text-slate-400">
           {seri.jenis === 'keranjang'
             ? 'Rekaman lepasan tanpa nomor episode.'
             : 'Episode diurutkan berdasarkan nomor tayang resmi.'}
@@ -130,19 +146,19 @@ export default function SeriesDetailPage() {
                   <Link
                     key={item.id}
                     to={`/program/${seri.slug}/${item.slug}`}
-                    className="group flex gap-4 rounded-xl border border-perpusnas-blue/10 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                    className="group flex gap-4 rounded-xl border border-perpusnas-blue/10 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-slate-700/80 dark:bg-slate-900 dark:shadow-none dark:hover:border-[#F5B700]/60"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-perpusnas-blue-light text-xs font-bold text-perpusnas-blue">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-perpusnas-blue-light text-xs font-bold text-perpusnas-blue dark:bg-slate-800 dark:text-[#F5B700]">
                       {item.nomor_episode ?? '—'}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[11px] font-semibold uppercase tracking-wide text-perpusnas-blue">
+                      <span className="block text-[11px] font-semibold uppercase tracking-wide text-perpusnas-blue dark:text-[#F5B700]">
                         {item.nomor_episode === null ? 'Rekaman lepasan' : `Episode ${item.nomor_episode}`}
                       </span>
-                      <span className="mt-1 block line-clamp-2 text-sm font-bold text-perpusnas-gray-900 group-hover:text-perpusnas-blue">
+                      <span className="mt-1 block line-clamp-2 text-sm font-bold text-perpusnas-gray-900 group-hover:text-perpusnas-blue dark:text-slate-100 dark:group-hover:text-[#F5B700]">
                         {item.judul}
                       </span>
-                      <span className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-perpusnas-gray-600">
+                      <span className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-perpusnas-gray-600 dark:text-slate-400">
                         <span className="flex items-center gap-1">
                           <CalendarDays size={13} aria-hidden="true" />
                           {formatTanggal(item.tanggal_tayang)}
@@ -162,11 +178,11 @@ export default function SeriesDetailPage() {
                   <button
                     type="button"
                     onClick={() => setBatas((nilai) => nilai + BATAS_AWAL)}
-                    className="rounded-full border border-perpusnas-blue px-6 py-2.5 text-sm font-semibold text-perpusnas-blue transition hover:bg-perpusnas-blue hover:text-white"
+                    className="rounded-full border border-perpusnas-blue px-6 py-2.5 text-sm font-semibold text-perpusnas-blue transition hover:bg-perpusnas-blue hover:text-white dark:border-[#F5B700]/60 dark:text-[#F5B700] dark:hover:bg-[#F5B700] dark:hover:text-slate-950"
                   >
                     Muat Lebih Banyak
                   </button>
-                  <p className="mt-2 text-xs text-perpusnas-gray-600">
+                  <p className="mt-2 text-xs text-perpusnas-gray-600 dark:text-slate-400">
                     Menampilkan {tampil.length} dari {episode.length} episode
                   </p>
                 </div>

@@ -71,7 +71,10 @@ export default function EpisodeDetailPage() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: 'Program', ke: '/program' }, { label: 'Episode tidak ditemukan' }]} />
         <Kosong judul="Episode tidak ditemukan" pesan="Rekaman mungkin dipindahkan atau belum diterbitkan." />
-        <Link to="/program" className="mt-5 inline-block text-sm font-semibold text-perpusnas-blue hover:underline">
+        <Link
+          to="/program"
+          className="mt-5 inline-block text-sm font-semibold text-perpusnas-blue hover:underline dark:text-[#F5B700]"
+        >
           Kembali ke Jelajah Program
         </Link>
       </div>
@@ -91,61 +94,75 @@ export default function EpisodeDetailPage() {
       <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr]">
         <div>
           <YouTubeFacade videoId={episode.video_id} judul={episode.judul} episodeSlug={episode.slug} />
-          <h1 className="mt-6 text-2xl font-bold text-perpusnas-blue sm:text-3xl">{episode.judul}</h1>
-          <p className="mt-2 text-sm font-semibold text-perpusnas-gray-600">
+          <h1 className="mt-6 text-2xl font-bold text-perpusnas-blue dark:text-slate-100 sm:text-3xl">
+            {episode.judul}
+          </h1>
+          <p className="mt-2 text-sm font-semibold text-perpusnas-gray-600 dark:text-[#F5B700]">
             {seri.nama}
             {episode.nomor_episode !== null && ` · Episode ${episode.nomor_episode}`}
           </p>
           {episode.deskripsi && (
-            <p className="mt-5 whitespace-pre-line text-sm leading-relaxed text-perpusnas-gray-600">
+            <p className="mt-5 whitespace-pre-line text-sm leading-relaxed text-perpusnas-gray-600 dark:text-slate-300">
               {episode.deskripsi}
             </p>
           )}
         </div>
 
-        <aside className="h-fit rounded-xl border border-perpusnas-blue/10 bg-white p-6 shadow-sm">
-          <h2 className="text-base font-bold text-perpusnas-gray-900">Informasi Episode</h2>
+        <aside className="h-fit rounded-xl border border-perpusnas-blue/10 bg-white p-6 shadow-sm dark:border-slate-700/80 dark:bg-slate-900 dark:shadow-none">
+          <h2 className="text-base font-bold text-perpusnas-gray-900 dark:text-slate-100">Informasi Episode</h2>
           <dl className="mt-4 space-y-4 text-sm">
             <div className="flex gap-3">
-              <UserRound size={17} aria-hidden="true" className="mt-0.5 shrink-0 text-perpusnas-blue" />
+              <UserRound size={17} aria-hidden="true" className="mt-0.5 shrink-0 text-perpusnas-blue dark:text-[#F5B700]" />
               <div>
-                <dt className="text-xs text-perpusnas-gray-600">Narasumber</dt>
-                <dd className="font-medium text-perpusnas-gray-900">{episode.narasumber || 'Belum tercatat'}</dd>
+                <dt className="text-xs text-perpusnas-gray-600 dark:text-slate-400">Narasumber</dt>
+                <dd className="font-medium text-perpusnas-gray-900 dark:text-slate-100">
+                  {episode.narasumber || 'Belum tercatat'}
+                </dd>
               </div>
             </div>
             <div className="flex gap-3">
-              <Mic2 size={17} aria-hidden="true" className="mt-0.5 shrink-0 text-perpusnas-blue" />
+              <Mic2 size={17} aria-hidden="true" className="mt-0.5 shrink-0 text-perpusnas-blue dark:text-[#F5B700]" />
               <div>
-                <dt className="text-xs text-perpusnas-gray-600">Moderator</dt>
-                <dd className="font-medium text-perpusnas-gray-900">{episode.moderator || 'Belum tercatat'}</dd>
+                <dt className="text-xs text-perpusnas-gray-600 dark:text-slate-400">Moderator</dt>
+                <dd className="font-medium text-perpusnas-gray-900 dark:text-slate-100">
+                  {episode.moderator || 'Belum tercatat'}
+                </dd>
               </div>
             </div>
             <div className="flex gap-3">
-              <CalendarDays size={17} aria-hidden="true" className="mt-0.5 shrink-0 text-perpusnas-blue" />
+              <CalendarDays size={17} aria-hidden="true" className="mt-0.5 shrink-0 text-perpusnas-blue dark:text-[#F5B700]" />
               <div>
-                <dt className="text-xs text-perpusnas-gray-600">Tanggal tayang</dt>
-                <dd className="font-medium text-perpusnas-gray-900">{formatTanggal(episode.tanggal_tayang)}</dd>
+                <dt className="text-xs text-perpusnas-gray-600 dark:text-slate-400">Tanggal tayang</dt>
+                <dd className="font-medium text-perpusnas-gray-900 dark:text-slate-100">
+                  {formatTanggal(episode.tanggal_tayang)}
+                </dd>
               </div>
             </div>
             <div className="flex gap-3">
-              <Clock3 size={17} aria-hidden="true" className="mt-0.5 shrink-0 text-perpusnas-blue" />
+              <Clock3 size={17} aria-hidden="true" className="mt-0.5 shrink-0 text-perpusnas-blue dark:text-[#F5B700]" />
               <div>
-                <dt className="text-xs text-perpusnas-gray-600">Durasi</dt>
-                <dd className="font-medium text-perpusnas-gray-900">{formatDurasi(episode.durasi_detik)}</dd>
+                <dt className="text-xs text-perpusnas-gray-600 dark:text-slate-400">Durasi</dt>
+                <dd className="font-medium text-perpusnas-gray-900 dark:text-slate-100">
+                  {formatDurasi(episode.durasi_detik)}
+                </dd>
               </div>
             </div>
             <div className="flex gap-3">
-              <Lightbulb size={17} aria-hidden="true" className="mt-0.5 shrink-0 text-perpusnas-blue" />
+              <Lightbulb size={17} aria-hidden="true" className="mt-0.5 shrink-0 text-perpusnas-blue dark:text-[#F5B700]" />
               <div>
-                <dt className="text-xs text-perpusnas-gray-600">Topik</dt>
-                <dd className="font-medium text-perpusnas-gray-900">{episode.topik || 'Belum tercatat'}</dd>
+                <dt className="text-xs text-perpusnas-gray-600 dark:text-slate-400">Topik</dt>
+                <dd className="font-medium text-perpusnas-gray-900 dark:text-slate-100">
+                  {episode.topik || 'Belum tercatat'}
+                </dd>
               </div>
             </div>
             <div className="flex gap-3">
-              <Tag size={17} aria-hidden="true" className="mt-0.5 shrink-0 text-perpusnas-blue" />
+              <Tag size={17} aria-hidden="true" className="mt-0.5 shrink-0 text-perpusnas-blue dark:text-[#F5B700]" />
               <div>
-                <dt className="text-xs text-perpusnas-gray-600">Kategori seri</dt>
-                <dd className="font-medium text-perpusnas-gray-900">{labelKategori(seri.kategori)}</dd>
+                <dt className="text-xs text-perpusnas-gray-600 dark:text-slate-400">Kategori seri</dt>
+                <dd className="font-medium text-perpusnas-gray-900 dark:text-slate-100">
+                  {labelKategori(seri.kategori)}
+                </dd>
               </div>
             </div>
           </dl>
@@ -153,20 +170,20 @@ export default function EpisodeDetailPage() {
           <button
             type="button"
             onClick={() => void salinTautan()}
-            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full border border-perpusnas-blue px-5 py-2.5 text-sm font-semibold text-perpusnas-blue transition hover:bg-perpusnas-blue hover:text-white"
+            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full border border-perpusnas-blue px-5 py-2.5 text-sm font-semibold text-perpusnas-blue transition hover:bg-perpusnas-blue hover:text-white dark:border-[#F5B700]/60 dark:text-[#F5B700] dark:hover:bg-[#F5B700] dark:hover:text-slate-950"
           >
             {statusSalin === 'sukses' ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
             {statusSalin === 'sukses' ? 'Tautan tersalin' : 'Salin tautan episode'}
           </button>
           {statusSalin === 'gagal' && (
-            <p className="mt-2 text-center text-xs text-perpusnas-gray-600">
+            <p className="mt-2 text-center text-xs text-perpusnas-gray-600 dark:text-slate-400">
               Salin gagal. Gunakan bilah alamat browser Anda.
             </p>
           )}
 
           <Link
             to={`/program/${seri.slug}`}
-            className="mt-3 block text-center text-sm font-semibold text-perpusnas-blue hover:underline"
+            className="mt-3 block text-center text-sm font-semibold text-perpusnas-blue hover:underline dark:text-slate-300 dark:hover:text-[#F5B700]"
           >
             Lihat episode lain dalam seri
           </Link>
