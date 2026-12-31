@@ -144,3 +144,15 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+section h2 {
+  font-size: 1.5rem !important; /* 24px di HP */
+  line-height: 2rem !important;
+}
+
+@media (min-width: 640px) {
+  section h2 {
+    font-size: 1.875rem !important; /* 30px di desktop */
+    line-height: 2.25rem !important;
+  }
+}
