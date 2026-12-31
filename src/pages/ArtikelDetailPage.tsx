@@ -57,7 +57,10 @@ export default function ArtikelDetailPage() {
           pesan={galat || 'Tulisan ini belum terbit atau sudah dihapus. Kembali ke daftar berita.'}
         />
         <div className="mt-6 text-center">
-          <Link to="/berita" className="text-sm font-semibold text-perpusnas-blue hover:underline">
+          <Link
+            to="/berita"
+            className="text-sm font-semibold text-perpusnas-blue hover:underline dark:text-amber-400"
+          >
             Lihat berita lainnya
           </Link>
         </div>
@@ -75,25 +78,29 @@ export default function ArtikelDetailPage() {
       />
       <Link
         to="/berita"
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-perpusnas-blue hover:underline"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-perpusnas-blue hover:underline dark:text-amber-400"
       >
         <ArrowLeft size={15} aria-hidden="true" />
         Kembali ke Berita &amp; Artikel
       </Link>
 
       <div className="mt-6 flex flex-wrap items-center gap-3 text-xs font-semibold">
-        <span className="rounded-full bg-perpusnas-blue-light px-3 py-1 text-perpusnas-blue">
+        <span className="rounded-full bg-perpusnas-blue-light px-3 py-1 text-perpusnas-blue dark:bg-slate-800 dark:text-amber-400">
           {namaKategoriArtikel(artikel.kategori)}
         </span>
-        <span className="inline-flex items-center gap-1 text-perpusnas-gray-600">
+        <span className="inline-flex items-center gap-1 text-perpusnas-gray-600 dark:text-slate-400">
           <CalendarDays size={13} aria-hidden="true" />
           {formatTanggalArtikel(artikel.diterbitkan_pada)}
         </span>
       </div>
 
-      <h1 className="mt-4 text-3xl font-bold leading-tight text-perpusnas-blue sm:text-4xl">{artikel.judul}</h1>
-      <p className="mt-4 text-base leading-relaxed text-perpusnas-gray-600">{artikel.ringkasan}</p>
-      <p className="mt-4 inline-flex items-center gap-1.5 text-sm text-perpusnas-gray-600">
+      <h1 className="mt-4 text-3xl font-bold leading-tight text-perpusnas-blue dark:text-slate-100 sm:text-4xl">
+        {artikel.judul}
+      </h1>
+      <p className="mt-4 text-base leading-relaxed text-perpusnas-gray-600 dark:text-slate-300">
+        {artikel.ringkasan}
+      </p>
+      <p className="mt-4 inline-flex items-center gap-1.5 text-sm text-perpusnas-gray-600 dark:text-slate-400">
         <UserRound size={14} aria-hidden="true" />
         Oleh {artikel.penulis}
       </p>
@@ -104,11 +111,11 @@ export default function ArtikelDetailPage() {
           alt={artikel.teks_alternatif ?? artikel.judul}
           width={960}
           height={540}
-          className="mt-8 h-auto w-full rounded-2xl bg-perpusnas-blue-light object-cover"
+          className="mt-8 h-auto w-full rounded-2xl bg-perpusnas-blue-light object-cover dark:bg-slate-900"
         />
       )}
 
-      <div className="mt-8 border-t border-perpusnas-blue/10 pt-8">
+      <div className="mt-8 border-t border-perpusnas-blue/10 pt-8 dark:border-slate-800">
         <ArtikelTampil isi={artikel.isi} />
       </div>
     </article>

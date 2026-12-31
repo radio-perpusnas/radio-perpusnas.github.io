@@ -177,11 +177,11 @@ export async function ambilAcaraDetail(id: string): Promise<AcaraMendatang | nul
   return (data as AcaraMendatang | null) ?? null
 }
 
-export async function ambilPenyiar(): Promise<Penyiar[]> {
+export async function ambilPenyiar(): Promise<(Penyiar & { tampilkan_nama?: boolean | null })[]> {
   if (!supabase) return []
-  const { data, error } = await supabase
+  const { data, error } = await (supabase as any)
     .from('penyiar')
-    .select('id, nama, slug, foto_url, bio, peran, urutan')
+    .select('id, nama, slug, foto_url, bio, peran, urutan, tampilkan_nama')
     .eq('aktif', true)
     .order('urutan', { ascending: true })
     .order('nama', { ascending: true })
@@ -189,7 +189,7 @@ export async function ambilPenyiar(): Promise<Penyiar[]> {
     gagal('memuat daftar penyiar', error.message)
     return []
   }
-  return (data ?? []) as Penyiar[]
+  return (data ?? []) as (Penyiar & { tampilkan_nama?: boolean | null })[]
 }
 
 export async function ambilHalaman(slug: string): Promise<HalamanStatis | null> {

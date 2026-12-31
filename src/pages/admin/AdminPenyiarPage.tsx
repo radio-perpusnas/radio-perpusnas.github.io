@@ -9,8 +9,17 @@ import { slugify } from '../../utils/stringUtils'
 
 import { useNotifikasiGalat } from '../../hooks/useNotifikasiGalat'
 
+type PenyiarItem = Penyiar & {
+  tampilkan_nama?: boolean | null
+}
+
+function tabelPenyiar() {
+  // Cast ke any agar kolom tampilkan_nama tidak error sebelum database.types.ts digenerate ulang
+  return (supabase as any).from('penyiar')
+}
+
 export default function AdminPenyiarPage() {
-  const [penyiar, setPenyiar] = useState<Penyiar[]>([])
+  const [penyiar, setPenyiar] = useState<PenyiarItem[]>([])
   const [memuat, setMuat] = useState(true)
   const [galat, setGalat] = useState('')
   useNotifikasiGalat(galat)
@@ -22,6 +31,7 @@ export default function AdminPenyiarPage() {
   const [bio, setBio] = useState('')
   const [urutan, setUrutan] = useState(0)
   const [aktif, setAktif] = useState(true)
+  const [tampilkanNama, setTampilkanNama] = useState(false)
   const [foto, setFoto] = useState<File | null>(null)
   const [fotoUrl, setFotoUrl] = useState<string | null>(null)
 
@@ -31,13 +41,12 @@ export default function AdminPenyiarPage() {
       setGalat('Koneksi ke studio belum tersedia.')
       return
     }
-    const { data, error } = await supabase
-      .from('penyiar')
-      .select('id, nama, slug, foto_url, bio, peran, urutan, aktif')
+    const { data, error } = await tabelPenyiar()
+      .select('id, nama, slug, foto_url, bio, peran, urutan, aktif, tampilkan_nama')
       .order('urutan', { ascending: true })
       .order('nama', { ascending: true })
     if (error) setGalat(`Gagal memuat penyiar: ${error.message}`)
-    setPenyiar((data as Penyiar[] | null) ?? [])
+    setPenyiar((data as PenyiarItem[] | null) ?? [])
     setMuat(false)
   }
 
@@ -45,7 +54,7 @@ export default function AdminPenyiarPage() {
     void muat()
   }, [])
 
-  function isiForm(item?: Penyiar): void {
+  function isiForm(item?: PenyiarItem): void {
     setGalat('')
     setPesan('')
     setMenampilkanForm(true)
@@ -55,6 +64,7 @@ export default function AdminPenyiarPage() {
     setBio(item?.bio ?? '')
     setUrutan(item?.urutan ?? 0)
     setAktif(item?.aktif ?? true)
+    setTampilkanNama(item?.tampilkan_nama ?? false)
     setFoto(null)
     setFotoUrl(item?.foto_url ?? null)
   }
@@ -83,17 +93,18 @@ export default function AdminPenyiarPage() {
       peran,
       urutan,
       aktif,
+      tampilkan_nama: tampilkanNama,
     }
 
     let idPenyiar = suntingId
     if (suntingId) {
-      const { error } = await supabase.from('penyiar').update(isi).eq('id', suntingId)
+      const { error } = await tabelPenyiar().update(isi).eq('id', suntingId)
       if (error) {
         setGalat(`Gagal menyimpan penyiar: ${error.message}`)
         return
       }
     } else {
-      const { data, error } = await supabase.from('penyiar').insert(isi).select('id').single()
+      const { data, error } = await tabelPenyiar().insert(isi).select('id').single()
       if (error) {
         setGalat(`Gagal menambah penyiar: ${error.message}`)
         return
@@ -110,8 +121,7 @@ export default function AdminPenyiarPage() {
         return
       }
     }
-    const { error: galatFoto } = await supabase
-      .from('penyiar')
+    const { error: galatFoto } = await tabelPenyiar()
       .update({ foto_url: urlFoto })
       .eq('id', idPenyiar ?? '')
     if (galatFoto) {
@@ -127,10 +137,10 @@ export default function AdminPenyiarPage() {
     await muat()
   }
 
-  async function hapus(item: Penyiar): Promise<void> {
+  async function hapus(item: PenyiarItem): Promise<void> {
     if (!supabase || !window.confirm(`Hapus profil ${item.nama}?`)) return
     setGalat('')
-    const { error } = await supabase.from('penyiar').delete().eq('id', item.id)
+    const { error } = await tabelPenyiar().delete().eq('id', item.id)
     if (error) setGalat(`Gagal menghapus penyiar: ${error.message}`)
     else setPesan('Profil penyiar dihapus.')
     await muat()
@@ -208,7 +218,7 @@ export default function AdminPenyiarPage() {
               placeholder={`${import.meta.env.BASE_URL}placeholder-penyiar.svg`}
               bantuan="Gunakan foto potret. Placeholder dipakai sampai foto diunggah."
             />
-            <div className="flex flex-wrap items-end gap-4">
+            <div className="flex flex-wrap items-end gap-6">
               <div>
                 <label htmlFor="pen-urutan" className="block text-sm font-semibold text-perpusnas-gray-900">Urutan</label>
                 <input
@@ -222,6 +232,14 @@ export default function AdminPenyiarPage() {
               <label className="flex items-center gap-2 pb-2.5 text-sm text-perpusnas-gray-900">
                 <input type="checkbox" checked={aktif} onChange={(e) => setAktif(e.target.checked)} />
                 Tampilkan di beranda
+              </label>
+              <label className="flex items-center gap-2 pb-2.5 text-sm text-perpusnas-gray-900">
+                <input
+                  type="checkbox"
+                  checked={tampilkanNama}
+                  onChange={(e) => setTampilkanNama(e.target.checked)}
+                />
+                Tampilkan nama di halaman publik
               </label>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -252,7 +270,7 @@ export default function AdminPenyiarPage() {
                   <div className="min-w-0 flex-1">
                     <h2 className="font-bold text-perpusnas-blue">{item.nama}</h2>
                     <p className="text-[11px] text-perpusnas-gray-600">
-                      {item.peran === 'host' ? 'Host' : 'Announcer / Broadcaster'} · Urutan {item.urutan} · {item.aktif ? 'Aktif' : 'Disembunyikan'}
+                      {item.peran === 'host' ? 'Host' : 'Announcer / Broadcaster'} · Urutan {item.urutan} · {item.aktif ? 'Aktif' : 'Disembunyikan'} · {item.tampilkan_nama ? 'Nama tampil' : 'Nama disembunyikan'}
                     </p>
                   </div>
                 </div>

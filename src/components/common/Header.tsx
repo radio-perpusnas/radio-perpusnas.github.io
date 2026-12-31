@@ -18,8 +18,8 @@ function kelasTautan(isActive: boolean, seluler = false) {
     : 'rounded-full px-3.5 py-2 text-sm transition-colors'
 
   return isActive
-    ? `${dasar} bg-perpusnas-blue/10 font-semibold text-perpusnas-blue dark:bg-sky-400/15 dark:text-sky-300`
-    : `${dasar} font-medium text-perpusnas-gray-600 hover:bg-slate-100 hover:text-perpusnas-blue dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-sky-300`
+    ? `${dasar} bg-perpusnas-blue/10 font-semibold text-perpusnas-blue dark:bg-[#F5B700]/15 dark:text-[#F5B700]`
+    : `${dasar} font-medium text-perpusnas-gray-600 hover:bg-slate-100 hover:text-perpusnas-blue dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-[#F5B700]`
 }
 
 function ThemeToggle({
@@ -46,7 +46,7 @@ function ThemeToggle({
 
       {/* Bulatan geser */}
       <span
-        className={`absolute left-1 flex h-6 w-6 items-center justify-center rounded-full bg-white text-perpusnas-blue shadow-sm transition-transform duration-200 dark:bg-slate-950 dark:text-sky-300 ${
+        className={`absolute left-1 flex h-6 w-6 items-center justify-center rounded-full bg-white text-perpusnas-blue shadow-sm transition-transform duration-200 dark:bg-slate-950 dark:text-[#F5B700] ${
           gelap ? 'translate-x-6' : 'translate-x-0'
         }`}
       >
@@ -138,7 +138,7 @@ export default function Header() {
               onChange={(e) => setKataKunci(e.target.value)}
               placeholder="Cari program atau episode..."
               aria-label="Cari program atau episode"
-              className="w-full rounded-full border border-slate-200/80 bg-slate-50 py-2 pl-9 pr-4 text-sm text-perpusnas-gray-900 outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-perpusnas-blue focus:bg-white focus:ring-2 focus:ring-perpusnas-blue/15 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 dark:hover:border-slate-700 dark:focus:border-sky-400 dark:focus:bg-slate-900 dark:focus:ring-sky-400/20"
+              className="w-full rounded-full border border-slate-200/80 bg-slate-50 py-2 pl-9 pr-4 text-sm text-perpusnas-gray-900 outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-perpusnas-blue focus:bg-white focus:ring-2 focus:ring-perpusnas-blue/15 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 dark:hover:border-slate-700 dark:focus:border-[#F5B700]/70 dark:focus:bg-slate-900 dark:focus:ring-[#F5B700]/20"
             />
           </div>
         </form>
@@ -151,7 +151,7 @@ export default function Header() {
         <Link
           to="/admin/masuk"
           onClick={() => lacakEvent('masuk_click', { posisi: 'header' })}
-          className="hidden shrink-0 items-center gap-1.5 rounded-full bg-perpusnas-blue px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-perpusnas-blue/90 hover:shadow dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 lg:inline-flex"
+          className="hidden shrink-0 items-center gap-1.5 rounded-full bg-perpusnas-blue px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-perpusnas-blue/90 hover:shadow dark:bg-[#F5B700] dark:text-slate-950 dark:hover:bg-[#e0a800] lg:inline-flex"
         >
           <LogIn size={14} aria-hidden="true" />
           Masuk
@@ -191,7 +191,7 @@ export default function Header() {
                 onChange={(e) => setKataKunci(e.target.value)}
                 placeholder="Cari program atau episode..."
                 aria-label="Cari program atau episode"
-                className="w-full rounded-full border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-4 text-sm text-perpusnas-gray-900 outline-none transition-all placeholder:text-slate-400 focus:border-perpusnas-blue focus:bg-white focus:ring-2 focus:ring-perpusnas-blue/15 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-sky-400 dark:focus:bg-slate-900"
+                className="w-full rounded-full border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-4 text-sm text-perpusnas-gray-900 outline-none transition-all placeholder:text-slate-400 focus:border-perpusnas-blue focus:bg-white focus:ring-2 focus:ring-perpusnas-blue/15 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-[#F5B700]/70 dark:focus:bg-slate-900"
               />
             </div>
           </form>
@@ -217,7 +217,7 @@ export default function Header() {
               setMenuBuka(false)
               lacakEvent('masuk_click', { posisi: 'header' })
             }}
-            className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-perpusnas-blue px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-perpusnas-blue/90 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+            className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-perpusnas-blue px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-perpusnas-blue/90 dark:bg-[#F5B700] dark:text-slate-950 dark:hover:bg-[#e0a800]"
           >
             <LogIn size={16} aria-hidden="true" />
             Masuk Panel Pengelola

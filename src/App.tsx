@@ -30,6 +30,7 @@ const AdminAcaraPage = lazy(() => import('./pages/admin/AdminAcaraPage'))
 const AdminArtikelPage = lazy(() => import('./pages/admin/AdminArtikelPage'))
 const AdminArtikelFormPage = lazy(() => import('./pages/admin/AdminArtikelFormPage'))
 const AdminArtikelPratinjauPage = lazy(() => import('./pages/admin/AdminArtikelPratinjauPage'))
+const AdminBannerPage = lazy(() => import('./pages/admin/AdminBannerPage'))
 const AdminChatPage = lazy(() => import('./pages/admin/AdminChatPage'))
 const AdminChatRiwayatPage = lazy(() => import('./pages/admin/AdminChatRiwayatPage'))
 const AdminDashboardPage = lazy(() => import('./pages/admin/AdminDashboardPage'))
@@ -110,6 +111,7 @@ function KontenAplikasi() {
                 <Route path="seri" element={<AdminSeriPage />} />
                 <Route path="seri/baru" element={<AdminSeriFormPage />} />
                 <Route path="acara" element={<AdminAcaraPage />} />
+                <Route path="banner" element={<AdminBannerPage />} />
                 <Route path="halaman" element={<AdminHalamanPage />} />
                 <Route path="artikel" element={<AdminArtikelPage />} />
                 <Route path="artikel/baru" element={<AdminArtikelFormPage />} />
