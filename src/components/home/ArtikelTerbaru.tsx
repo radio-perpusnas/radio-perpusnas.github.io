@@ -44,7 +44,7 @@ export default function ArtikelTerbaru() {
         </Link>
       </div>
 
-      <div className="mt-6 divide-y divide-slate-200/80 border-y border-slate-200/80 dark:divide-slate-800 dark:border-slate-800">
+      <div className="mt-5 divide-y divide-slate-200/80 border-t border-slate-200/80 dark:divide-slate-800 dark:border-slate-800">
         {artikel.map((item) => {
           const gambar = item.gambar_url ?? `${import.meta.env.BASE_URL}placeholder-poster.svg`
 
@@ -52,15 +52,15 @@ export default function ArtikelTerbaru() {
             <Link
               key={item.id}
               to={`/berita/${item.slug}`}
-              className="group flex flex-col gap-5 py-6 transition-colors sm:flex-row sm:items-center sm:gap-7"
+              className="group flex flex-col gap-4 py-4 transition-colors sm:flex-row sm:items-center sm:gap-5"
             >
-              {/* Thumbnail kiri tanpa kotak luar */}
-              <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-2xl bg-perpusnas-blue-light dark:bg-slate-800 sm:w-64 lg:w-72">
+              {/* Thumbnail kiri ramping */}
+              <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-xl bg-perpusnas-blue-light dark:bg-slate-800 sm:w-44 lg:w-48">
                 <img
                   src={gambar}
                   alt={item.teks_alternatif ?? (item.gambar_url ? item.judul : '')}
-                  width={640}
-                  height={360}
+                  width={384}
+                  height={240}
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -69,7 +69,7 @@ export default function ArtikelTerbaru() {
 
               {/* Konten teks kanan */}
               <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-3 text-xs text-perpusnas-gray-600 dark:text-slate-400">
+                <div className="flex flex-wrap items-center gap-2.5 text-xs text-perpusnas-gray-600 dark:text-slate-400">
                   <span className="rounded-full bg-perpusnas-blue-light px-2.5 py-0.5 font-semibold text-perpusnas-blue dark:bg-sky-400/15 dark:text-sky-300">
                     {namaKategoriArtikel(item.kategori)}
                   </span>
@@ -81,18 +81,18 @@ export default function ArtikelTerbaru() {
 
                 <h3
                   style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}
-                  className="mt-2.5 text-lg font-bold leading-snug text-perpusnas-blue transition-colors group-hover:text-[#0d6268] dark:text-slate-100 dark:group-hover:text-sky-300 sm:text-xl"
+                  className="mt-1.5 text-base font-bold leading-snug text-perpusnas-blue transition-colors group-hover:text-[#0d6268] dark:text-slate-100 dark:group-hover:text-sky-300 sm:text-lg"
                 >
                   {item.judul}
                 </h3>
 
                 {item.ringkasan && (
-                  <p className="mt-2 line-clamp-2 max-w-2xl text-sm leading-relaxed text-perpusnas-gray-600 dark:text-slate-400">
+                  <p className="mt-1 line-clamp-2 max-w-2xl text-sm leading-relaxed text-perpusnas-gray-600 dark:text-slate-400">
                     {item.ringkasan}
                   </p>
                 )}
 
-                <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-perpusnas-blue transition-colors group-hover:text-[#0d6268] dark:text-sky-300 dark:group-hover:text-sky-200">
+                <span className="mt-2.5 inline-flex items-center gap-1 text-xs font-bold text-perpusnas-blue transition-colors group-hover:text-[#0d6268] dark:text-sky-300 dark:group-hover:text-sky-200">
                   Baca selengkapnya
                   <ArrowUpRight
                     size={14}

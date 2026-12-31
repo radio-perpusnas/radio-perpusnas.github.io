@@ -68,7 +68,7 @@ export default function AcaraMendatang() {
                 <li key={item.id}>
                   <Link
                     to={`/acara/${item.id}`}
-                    className="group flex h-full overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-perpusnas-blue/30 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-sky-400/40"
+                    className="group flex h-full overflow-hidden rounded-2xl border border-slate-300/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-perpusnas-blue/50 hover:shadow-md dark:border-slate-700 dark:bg-slate-900 dark:hover:border-sky-400/50"
                   >
                     {/* Blok Tanggal (Kiri) */}
                     <div className="flex w-24 shrink-0 flex-col items-center justify-center gap-0.5 bg-gradient-to-br from-perpusnas-blue to-sky-700 px-3 py-4 text-center text-white dark:from-sky-900 dark:to-slate-800 sm:w-28">
@@ -106,7 +106,7 @@ export default function AcaraMendatang() {
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-end border-t border-slate-100 pt-2.5 dark:border-slate-800">
+                      <div className="flex items-center justify-end border-t border-slate-200 pt-2.5 dark:border-slate-700/80">
                         <span className="inline-flex items-center gap-1 text-xs font-semibold text-perpusnas-blue transition-transform duration-200 group-hover:translate-x-0.5 dark:text-sky-300">
                           Lihat detail
                           <ArrowUpRight size={14} aria-hidden="true" />

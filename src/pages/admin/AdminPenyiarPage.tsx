@@ -18,6 +18,7 @@ export default function AdminPenyiarPage() {
   const [menampilkanForm, setMenampilkanForm] = useState(false)
   const [suntingId, setSuntingId] = useState<string | null>(null)
   const [nama, setNama] = useState('')
+  const [peran, setPeran] = useState('announcer')
   const [bio, setBio] = useState('')
   const [urutan, setUrutan] = useState(0)
   const [aktif, setAktif] = useState(true)
@@ -32,7 +33,7 @@ export default function AdminPenyiarPage() {
     }
     const { data, error } = await supabase
       .from('penyiar')
-      .select('id, nama, slug, foto_url, bio, urutan, aktif')
+      .select('id, nama, slug, foto_url, bio, peran, urutan, aktif')
       .order('urutan', { ascending: true })
       .order('nama', { ascending: true })
     if (error) setGalat(`Gagal memuat penyiar: ${error.message}`)
@@ -50,6 +51,7 @@ export default function AdminPenyiarPage() {
     setMenampilkanForm(true)
     setSuntingId(item?.id ?? null)
     setNama(item?.nama ?? '')
+    setPeran(item?.peran ?? 'announcer')
     setBio(item?.bio ?? '')
     setUrutan(item?.urutan ?? 0)
     setAktif(item?.aktif ?? true)
@@ -78,6 +80,7 @@ export default function AdminPenyiarPage() {
       nama: namaBersih,
       slug,
       bio: bio.trim() || null,
+      peran,
       urutan,
       aktif,
     }
@@ -174,6 +177,18 @@ export default function AdminPenyiarPage() {
               />
             </div>
             <div>
+              <label htmlFor="pen-peran" className="block text-sm font-semibold text-perpusnas-gray-900">Peran</label>
+              <select
+                id="pen-peran"
+                value={peran}
+                onChange={(e) => setPeran(e.target.value)}
+                className="mt-2 w-full rounded-lg border border-perpusnas-blue/20 px-3 py-2.5 text-sm"
+              >
+                <option value="announcer">Announcer / Broadcaster</option>
+                <option value="host">Host</option>
+              </select>
+            </div>
+            <div>
               <label htmlFor="pen-bio" className="block text-sm font-semibold text-perpusnas-gray-900">Bio singkat (opsional)</label>
               <textarea
                 id="pen-bio"
@@ -237,7 +252,7 @@ export default function AdminPenyiarPage() {
                   <div className="min-w-0 flex-1">
                     <h2 className="font-bold text-perpusnas-blue">{item.nama}</h2>
                     <p className="text-[11px] text-perpusnas-gray-600">
-                      Urutan {item.urutan} · {item.aktif ? 'Aktif' : 'Disembunyikan'}
+                      {item.peran === 'host' ? 'Host' : 'Announcer / Broadcaster'} · Urutan {item.urutan} · {item.aktif ? 'Aktif' : 'Disembunyikan'}
                     </p>
                   </div>
                 </div>

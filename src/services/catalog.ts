@@ -154,7 +154,7 @@ export async function ambilAcaraMendatang(): Promise<AcaraMendatang[]> {
     .gte('tanggal', tanggalWibHariIni())
     .order('tanggal', { ascending: true })
     .order('jam_mulai', { ascending: true })
-    .limit(3)
+    .limit(4)
   if (error) {
     gagal('memuat acara mendatang', error.message)
     return []

@@ -123,20 +123,13 @@ export default function HomePage() {
         )}
       </section>
 
-      <div className="mt-12 space-y-12">
+      <div className="mt-10 space-y-10">
         <AcaraMendatang />
         <VideoTerbaru />
         <ProgramUnggulan />
         <ArtikelTerbaru />
-
-        <hr className="border-slate-200/80 dark:border-slate-800" />
-
-        {/* Bagian Tim & Mitra */}
-        <div className="space-y-12">
-          <OnAirPersonalities />
-          <hr className="mx-auto w-24 border-slate-200 dark:border-slate-800" />
-          <MitraKami />
-        </div>
+        <OnAirPersonalities />
+        <MitraKami />
       </div>
     </div>
   )
