@@ -102,9 +102,10 @@ export default function OnAirPersonalities({
   const geserSlider = (arah: 'kiri' | 'kanan') => {
     const el = sliderRef.current
     if (!el) return
-    const jarak = Math.max(el.clientWidth * 0.8, 260)
+    const kartu = el.firstElementChild as HTMLElement | null
+    const langkah = kartu ? kartu.offsetWidth + 14 : Math.max(el.clientWidth * 0.8, 260)
     el.scrollBy({
-      left: arah === 'kiri' ? -jarak : jarak,
+      left: arah === 'kiri' ? -langkah : langkah,
       behavior: 'smooth',
     })
   }
@@ -139,33 +140,66 @@ export default function OnAirPersonalities({
           </p>
         </div>
 
-        <div
-          role="tablist"
-          aria-label="Filter peran penyiar"
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-100/90 p-1.5 dark:border-slate-700/80 dark:bg-slate-800/80"
-        >
-          {daftarTab.map((tab) => {
-            const Ikon = tab.ikon
-            const aktif = filter === tab.id
-
-            return (
+        <div className="flex flex-wrap items-center gap-2.5">
+          {tersaring.length > 0 && !memuat && (
+            <div className="hidden items-center gap-1.5 sm:flex">
               <button
-                key={tab.id}
-                role="tab"
                 type="button"
-                aria-selected={aktif}
-                onClick={() => setFilter(tab.id)}
-                className={`inline-flex shrink-0 items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition-all sm:text-sm ${
-                  aktif
-                    ? activeTabClass
-                    : 'text-slate-600 hover:bg-white hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-700/70 dark:hover:text-[#F5B700]'
+                onClick={() => geserSlider('kiri')}
+                disabled={!bisaKiri}
+                aria-label="Geser ke kiri"
+                className={`flex h-9 w-9 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-800 shadow-sm transition dark:border-[#F5B700]/40 dark:bg-slate-900 dark:text-[#F5B700] ${
+                  bisaKiri
+                    ? 'hover:border-slate-900 hover:bg-slate-900 hover:text-white dark:hover:border-[#F5B700] dark:hover:bg-[#F5B700] dark:hover:text-slate-950'
+                    : 'cursor-not-allowed opacity-35'
                 }`}
               >
-                <Ikon size={15} aria-hidden="true" />
-                {tab.label}
+                <ChevronLeft size={18} strokeWidth={2.5} aria-hidden="true" />
               </button>
-            )
-          })}
+              <button
+                type="button"
+                onClick={() => geserSlider('kanan')}
+                disabled={!bisaKanan}
+                aria-label="Geser ke kanan"
+                className={`flex h-9 w-9 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-800 shadow-sm transition dark:border-[#F5B700]/40 dark:bg-slate-900 dark:text-[#F5B700] ${
+                  bisaKanan
+                    ? 'hover:border-slate-900 hover:bg-slate-900 hover:text-white dark:hover:border-[#F5B700] dark:hover:bg-[#F5B700] dark:hover:text-slate-950'
+                    : 'cursor-not-allowed opacity-35'
+                }`}
+              >
+                <ChevronRight size={18} strokeWidth={2.5} aria-hidden="true" />
+              </button>
+            </div>
+          )}
+
+          <div
+            role="tablist"
+            aria-label="Filter peran penyiar"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-100/90 p-1.5 dark:border-slate-700/80 dark:bg-slate-800/80"
+          >
+            {daftarTab.map((tab) => {
+              const Ikon = tab.ikon
+              const aktif = filter === tab.id
+
+              return (
+                <button
+                  key={tab.id}
+                  role="tab"
+                  type="button"
+                  aria-selected={aktif}
+                  onClick={() => setFilter(tab.id)}
+                  className={`inline-flex shrink-0 items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition-all sm:text-sm ${
+                    aktif
+                      ? activeTabClass
+                      : 'text-slate-600 hover:bg-white hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-700/70 dark:hover:text-[#F5B700]'
+                  }`}
+                >
+                  <Ikon size={15} aria-hidden="true" />
+                  {tab.label}
+                </button>
+              )
+            })}
+          </div>
         </div>
       </div>
 
@@ -178,110 +212,80 @@ export default function OnAirPersonalities({
             pesan="Foto dan bio penyiar akan muncul di sini setelah pengelola menambahkannya."
           />
         ) : (
-          <div className="relative flex items-center gap-2.5 sm:gap-3.5">
-            <button
-              type="button"
-              onClick={() => geserSlider('kiri')}
-              disabled={!bisaKiri}
-              aria-label="Geser ke kiri"
-              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-400 bg-white text-slate-800 shadow-sm transition dark:border-[#F5B700]/35 dark:bg-slate-900 dark:text-[#F5B700] ${
-                bisaKiri
-                  ? 'hover:scale-105 hover:border-slate-900 hover:bg-slate-900 hover:text-white dark:hover:border-[#F5B700] dark:hover:bg-[#F5B700] dark:hover:text-slate-950'
-                  : 'cursor-not-allowed opacity-35'
-              }`}
-            >
-              <ChevronLeft size={18} strokeWidth={2.5} aria-hidden="true" />
-            </button>
+          <ul
+            ref={sliderRef}
+            onScroll={cekScroll}
+            className="-mx-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto scroll-smooth px-4 py-2 scroll-px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-6 sm:px-6 sm:scroll-px-6 lg:-mx-8 lg:px-8 lg:scroll-px-8"
+          >
+            {tersaring.map((orang) => {
+              const isHost = deteksiPeran(orang) === 'host'
+              const IkonPeran = isHost ? Headphones : Mic2
 
-            <ul
-              ref={sliderRef}
-              onScroll={cekScroll}
-              className="flex min-w-0 flex-1 snap-x snap-mandatory gap-3.5 overflow-x-auto scroll-smooth py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            >
-              {tersaring.map((orang) => {
-                const isHost = deteksiPeran(orang) === 'host'
-                const IkonPeran = isHost ? Headphones : Mic2
+              const cardFrameStyle =
+                'border-2 border-slate-400/90 bg-white hover:border-slate-900 focus-visible:ring-slate-700 dark:border dark:border-[#F5B700]/45 dark:bg-slate-900/90 dark:hover:border-[#F5B700] dark:focus-visible:ring-[#F5B700]'
 
-                const cardFrameStyle =
-                  'border-2 border-slate-400/90 bg-white hover:border-slate-900 focus-visible:ring-slate-700 dark:border dark:border-[#F5B700]/45 dark:bg-slate-900/90 dark:hover:border-[#F5B700] dark:focus-visible:ring-[#F5B700]'
+              const photoBorderStyle =
+                'border-slate-300 dark:border-[#F5B700]/30'
 
-                const photoBorderStyle =
-                  'border-slate-300 dark:border-[#F5B700]/30'
-
-                return (
-                  <li
-                    key={orang.id}
-                    className="w-[58%] shrink-0 snap-start sm:w-[34%] md:w-[25%] lg:w-[20%] xl:w-[19%]"
+              return (
+                <li
+                  key={orang.id}
+                  className="w-[58%] shrink-0 snap-start sm:w-[32%] md:w-[24%] lg:w-[21%] xl:w-[19%]"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setDipilih(orang)}
+                    className={`group flex h-full w-full cursor-pointer flex-col rounded-2xl p-2 text-center shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 dark:shadow-none ${cardFrameStyle}`}
                   >
-                    <button
-                      type="button"
-                      onClick={() => setDipilih(orang)}
-                      className={`group flex h-full w-full cursor-pointer flex-col rounded-2xl p-2 text-center shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 dark:shadow-none ${cardFrameStyle}`}
-                    >
-                      <div className="relative w-full">
-                        <div
-                          className={`aspect-[4/5] w-full overflow-hidden rounded-xl border bg-slate-100 dark:bg-slate-800 ${photoBorderStyle}`}
-                        >
-                          <img
-                            src={orang.foto_url ?? fotoBawaan}
-                            alt={orang.foto_url ? `Foto ${orang.nama}` : 'Foto penyiar belum tersedia'}
-                            loading="lazy"
-                            decoding="async"
-                            className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                          />
-                        </div>
+                    <div className="relative w-full">
+                      <div
+                        className={`aspect-[4/5] w-full overflow-hidden rounded-xl border bg-slate-100 dark:bg-slate-800 ${photoBorderStyle}`}
+                      >
+                        <img
+                          src={orang.foto_url ?? fotoBawaan}
+                          alt={orang.foto_url ? `Foto ${orang.nama}` : 'Foto penyiar belum tersedia'}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                        />
+                      </div>
 
-                        <span
-                          className={`absolute bottom-0 left-1/2 inline-flex max-w-[96%] -translate-x-1/2 translate-y-1/2 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-tight shadow-sm sm:text-[10px] ${badgeClass}`}
-                        >
-                          <IkonPeran size={11} aria-hidden="true" className="shrink-0" />
-                          <span>
-                            {isHost ? 'Host' : 'Announcer/Broadcaster'}
-                          </span>
+                      <span
+                        className={`absolute bottom-0 left-1/2 inline-flex max-w-[96%] -translate-x-1/2 translate-y-1/2 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-tight shadow-sm sm:text-[10px] ${badgeClass}`}
+                      >
+                        <IkonPeran size={11} aria-hidden="true" className="shrink-0" />
+                        <span>
+                          {isHost ? 'Host' : 'Announcer/Broadcaster'}
                         </span>
-                      </div>
+                      </span>
+                    </div>
 
-                      <div className="flex flex-1 flex-col items-center justify-start px-1 pb-1 pt-5 text-center">
-                        {orang.tampilkan_nama && orang.nama?.trim() && (
-                          <h3
-                            style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}
-                            className="line-clamp-1 text-sm font-bold text-slate-900 dark:text-slate-100"
-                          >
-                            {orang.nama}
-                          </h3>
-                        )}
-                        {orang.bio && (
-                          <p
-                            className={`text-[11px] leading-snug text-slate-600 dark:text-slate-400 ${
-                              orang.tampilkan_nama && orang.nama?.trim()
-                                ? 'mt-1 line-clamp-2'
-                                : 'line-clamp-3'
-                            }`}
-                          >
-                            {orang.bio}
-                          </p>
-                        )}
-                      </div>
-                    </button>
-                  </li>
-                )
-              })}
-            </ul>
-
-            <button
-              type="button"
-              onClick={() => geserSlider('kanan')}
-              disabled={!bisaKanan}
-              aria-label="Geser ke kanan"
-              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-400 bg-white text-slate-800 shadow-sm transition dark:border-[#F5B700]/35 dark:bg-slate-900 dark:text-[#F5B700] ${
-                bisaKanan
-                  ? 'hover:scale-105 hover:border-slate-900 hover:bg-slate-900 hover:text-white dark:hover:border-[#F5B700] dark:hover:bg-[#F5B700] dark:hover:text-slate-950'
-                  : 'cursor-not-allowed opacity-35'
-              }`}
-            >
-              <ChevronRight size={18} strokeWidth={2.5} aria-hidden="true" />
-            </button>
-          </div>
+                    <div className="flex flex-1 flex-col items-center justify-start px-1 pb-1 pt-5 text-center">
+                      {orang.tampilkan_nama && orang.nama?.trim() && (
+                        <h3
+                          style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}
+                          className="line-clamp-1 text-sm font-bold text-slate-900 dark:text-slate-100"
+                        >
+                          {orang.nama}
+                        </h3>
+                      )}
+                      {orang.bio && (
+                        <p
+                          className={`text-[11px] leading-snug text-slate-600 dark:text-slate-400 ${
+                            orang.tampilkan_nama && orang.nama?.trim()
+                              ? 'mt-1 line-clamp-2'
+                              : 'line-clamp-3'
+                          }`}
+                        >
+                          {orang.bio}
+                        </p>
+                      )}
+                    </div>
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
         )}
       </div>
 

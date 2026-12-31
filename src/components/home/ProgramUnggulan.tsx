@@ -40,9 +40,10 @@ export default function ProgramUnggulan() {
   const geser = (arah: 'kiri' | 'kanan') => {
     const el = sliderRef.current
     if (!el) return
-    const jarak = Math.max(el.clientWidth * 0.8, 300)
+    const kartu = el.firstElementChild as HTMLElement | null
+    const langkah = kartu ? kartu.offsetWidth + 16 : el.clientWidth * 0.8
     el.scrollBy({
-      left: arah === 'kiri' ? -jarak : jarak,
+      left: arah === 'kiri' ? -langkah : langkah,
       behavior: 'smooth',
     })
   }
@@ -62,13 +63,47 @@ export default function ProgramUnggulan() {
             Seri pilihan untuk mulai menjelajah arsip WBS.
           </p>
         </div>
-        <Link
-          to="/program"
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-perpusnas-blue/10 px-4 py-2 text-xs font-semibold text-perpusnas-blue transition-colors hover:bg-perpusnas-blue hover:text-white dark:bg-sky-400/15 dark:text-sky-300 dark:hover:bg-sky-400 dark:hover:text-slate-950"
-        >
-          Semua seri
-          <ArrowRight size={14} aria-hidden="true" />
-        </Link>
+
+        <div className="flex items-center gap-2">
+          {seri.length > 0 && !memuat && (
+            <div className="hidden items-center gap-1.5 sm:flex">
+              <button
+                type="button"
+                onClick={() => geser('kiri')}
+                disabled={!bisaKiri}
+                aria-label="Geser ke kiri"
+                className={`flex h-9 w-9 items-center justify-center rounded-full border border-perpusnas-blue/20 bg-white text-perpusnas-blue shadow-sm transition dark:border-[#F5B700]/40 dark:bg-slate-900 dark:text-[#F5B700] ${
+                  bisaKiri
+                    ? 'hover:bg-perpusnas-blue hover:text-white dark:hover:bg-[#F5B700] dark:hover:text-slate-950'
+                    : 'cursor-not-allowed opacity-35'
+                }`}
+              >
+                <ChevronLeft size={18} strokeWidth={2.5} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => geser('kanan')}
+                disabled={!bisaKanan}
+                aria-label="Geser ke kanan"
+                className={`flex h-9 w-9 items-center justify-center rounded-full border border-perpusnas-blue/20 bg-white text-perpusnas-blue shadow-sm transition dark:border-[#F5B700]/40 dark:bg-slate-900 dark:text-[#F5B700] ${
+                  bisaKanan
+                    ? 'hover:bg-perpusnas-blue hover:text-white dark:hover:bg-[#F5B700] dark:hover:text-slate-950'
+                    : 'cursor-not-allowed opacity-35'
+                }`}
+              >
+                <ChevronRight size={18} strokeWidth={2.5} aria-hidden="true" />
+              </button>
+            </div>
+          )}
+
+          <Link
+            to="/program"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-perpusnas-blue/10 px-4 py-2 text-xs font-semibold text-perpusnas-blue transition-colors hover:bg-perpusnas-blue hover:text-white dark:bg-[#F5B700]/15 dark:text-[#F5B700] dark:hover:bg-[#F5B700] dark:hover:text-slate-950"
+          >
+            Semua seri
+            <ArrowRight size={14} aria-hidden="true" />
+          </Link>
+        </div>
       </div>
 
       <div className="mt-5">
@@ -80,52 +115,19 @@ export default function ProgramUnggulan() {
             pesan="Daftar seri akan muncul setelah katalog tersedia."
           />
         ) : (
-          <div className="relative flex items-center gap-3 sm:gap-4">
-            {/* Tombol Panah Kiri (di luar kartu) */}
-            <button
-              type="button"
-              onClick={() => geser('kiri')}
-              disabled={!bisaKiri}
-              aria-label="Geser ke kiri"
-              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0B3B60] text-white shadow-md transition dark:border dark:border-slate-700 dark:bg-slate-900 dark:text-sky-300 ${
-                bisaKiri
-                  ? 'hover:scale-105 hover:bg-[#0d6268] dark:hover:bg-sky-400 dark:hover:text-slate-950'
-                  : 'cursor-not-allowed opacity-30'
-              }`}
-            >
-              <ChevronLeft size={20} strokeWidth={2.5} aria-hidden="true" />
-            </button>
-
-            {/* Container Slider (terjepit rapi di tengah) */}
-            <div
-              ref={sliderRef}
-              onScroll={cekScroll}
-              className="flex min-w-0 flex-1 snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            >
-              {seri.map((item) => (
-                <div
-                  key={item.id}
-                  className="w-[82%] shrink-0 snap-start sm:w-[47%] lg:w-[32%]"
-                >
-                  <SeriCard seri={item} />
-                </div>
-              ))}
-            </div>
-
-            {/* Tombol Panah Kanan (di luar kartu) */}
-            <button
-              type="button"
-              onClick={() => geser('kanan')}
-              disabled={!bisaKanan}
-              aria-label="Geser ke kanan"
-              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0B3B60] text-white shadow-md transition dark:border dark:border-slate-700 dark:bg-slate-900 dark:text-sky-300 ${
-                bisaKanan
-                  ? 'hover:scale-105 hover:bg-[#0d6268] dark:hover:bg-sky-400 dark:hover:text-slate-950'
-                  : 'cursor-not-allowed opacity-30'
-              }`}
-            >
-              <ChevronRight size={20} strokeWidth={2.5} aria-hidden="true" />
-            </button>
+          <div
+            ref={sliderRef}
+            onScroll={cekScroll}
+            className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-4 py-2 scroll-px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-6 sm:px-6 sm:scroll-px-6 lg:-mx-8 lg:px-8 lg:scroll-px-8"
+          >
+            {seri.map((item) => (
+              <div
+                key={item.id}
+                className="w-[82%] shrink-0 snap-start sm:w-[44%] lg:w-[30%]"
+              >
+                <SeriCard seri={item} />
+              </div>
+            ))}
           </div>
         )}
       </div>
