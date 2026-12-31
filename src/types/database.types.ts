@@ -73,7 +73,7 @@ export type Database = {
           dibuat_oleh?: string | null
           created_at?: string
           updated_at?: string
-          peran: string | null
+          peran?: string | null
         }
         Update: {
           id?: string
@@ -86,7 +86,7 @@ export type Database = {
           dibuat_oleh?: string | null
           created_at?: string
           updated_at?: string
-          peran: string | null
+          peran?: string | null
         }
         Relationships: []
       }
